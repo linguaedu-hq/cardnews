@@ -153,7 +153,7 @@ none=document.getElementById('none');
 function draw(){var v=q.value.replace(/\s+/g,'').replace(/학교$/,''),n=0;
  items.forEach(function(li){var on=!v||li.dataset.name.indexOf(v)>=0;li.hidden=!on;if(on) n++;});
  grps.forEach(function(g){g.hidden=!g.querySelector('li:not([hidden])');});none.hidden=n>0;}
-q.addEventListener('input',draw);
+q.addEventListener('input',draw);var pm=location.search.match(/[?&]q=([^&]*)/);if(pm){try{q.value=decodeURIComponent(pm[1]);}catch(e){}draw();}
 f.addEventListener('submit',function(ev){ev.preventDefault();var x=document.querySelector('ul.schools li:not([hidden]) a');if(x) location.href=x.href;});})();
 </script>
 </body>
