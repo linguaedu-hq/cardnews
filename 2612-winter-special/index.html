@@ -845,6 +845,21 @@ em{font-style:normal}
 .wv-snd:focus-visible{outline:none}
 .wv-snd:focus-visible i{box-shadow:0 0 0 2px #FFFFFF,0 0 0 4px var(--blue)}
 .wring .r1{stroke-dashoffset:21.78}
+/* 7장 소리 켜기 안내 — 파랑 말풍선 · 꼬리는 소리 단추로 · 켜면 접힘 · 켜기 전까지 은은한 맥박 */
+.wv-tip{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% + 8px);margin:0 -4px 11px;padding:7px 8px;border:0;border-radius:12px;
+  background:var(--blue);color:#FFFFFF;font:inherit;font-size:12px;font-weight:800;line-height:1.35;text-align:left;letter-spacing:-.01em;cursor:pointer;
+  box-shadow:0 6px 14px rgba(45,107,245,.32);-webkit-tap-highlight-color:transparent;touch-action:manipulation;max-height:80px;
+  transition:max-height .32s ease,margin .32s ease,padding .32s ease,opacity .2s ease}
+.wv-tip::after{content:"";position:absolute;right:21px;bottom:-5px;width:11px;height:11px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.wv-tip svg{flex:none;width:18px;height:18px}
+.wv-tip span{white-space:nowrap}
+.wv-tip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wv-tip.gone{max-height:0;margin-bottom:0;padding-block:0;opacity:0;overflow:hidden;pointer-events:none}
+.wv-tip.gone::after{display:none}
+@keyframes wv-tip-beat{0%,62%,100%{transform:scale(1);box-shadow:0 6px 14px rgba(45,107,245,.32),0 0 0 0 rgba(45,107,245,.45)}
+  28%{transform:scale(1.035);box-shadow:0 6px 14px rgba(45,107,245,.32),0 0 0 7px rgba(45,107,245,0)}}
+@media screen and (prefers-reduced-motion:no-preference){.wv-tip.beat{animation:wv-tip-beat 1.8s ease-in-out 1s infinite}}
+@media (prefers-reduced-motion:reduce){.wv-tip{transition:none}}
 /* 14장 첨삭 — 동그라미 · 줄 · 물결을 그려지는 선으로(쉬는 값 = 다 그려짐) */
 .oval{position:relative;border-color:transparent;white-space:nowrap}
 .oval::before{content:"";position:absolute;inset:-2px;border:2px solid #D9473A;border-radius:50%;pointer-events:none;
@@ -882,7 +897,7 @@ em{font-style:normal}
 .wv-more svg{width:20px;height:20px}
 @keyframes wv-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media screen and (prefers-reduced-motion:no-preference){.wv-more.on.bob i{animation:wv-bob 1.3s ease-in-out 3}}
-@media print{.wv-more,.wv-snd{display:none!important}}
+@media print{.wv-more,.wv-snd,.wv-tip{display:none!important}}
 /* } wv-1203 */
 </style>
 </head>
@@ -1314,8 +1329,16 @@ if(v&&c7){(function(){
     '<svg class="wv-i-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.2v5.6h3.8L11.5 19V5L6.8 9.2z"/><path d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+
     '<svg class="wv-i-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.2v5.6h3.8L11.5 19V5L6.8 9.2z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>';
   v.parentNode.appendChild(btn);v.muted=true;v.defaultMuted=true;
+  /* 소리 켜기 안내(사용자 12-03 22:3x) — 소리 단추를 가리키는 파랑 말풍선, 켜면 접혀 사라짐 */
+  var tip=D.createElement('button');tip.type='button';tip.className='wv-tip';
+  tip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.2v5.6h3.8L11.5 19V5L6.8 9.2z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+
+    '<span>소리를 켜서 실제 Speaking<br>시험 샘플을 들어 보세요</span>';
+  var box=v.parentNode;box.parentNode.insertBefore(tip,box);
+  tip.addEventListener('transitionend',function(e){if(e.propertyName==='max-height') place();});
+  function tipSet(){var on=!v.paused&&!v.muted;tip.classList.toggle('gone',on);tip.setAttribute('aria-hidden',on?'true':'false');tip.tabIndex=on?-1:0;
+    tip.classList.toggle('beat',!on&&isCur(c7)&&motion());}
   function setBtn(){var s=v.paused?'play':(v.muted?'off':'on');btn.setAttribute('data-s',s);
-    btn.setAttribute('aria-label',s==='play'?'영상 재생':(s==='off'?'소리 켜기':'소리 끄기'));btn.setAttribute('aria-pressed',s==='on'?'true':'false');}
+    btn.setAttribute('aria-label',s==='play'?'영상 재생':(s==='off'?'소리 켜기':'소리 끄기'));btn.setAttribute('aria-pressed',s==='on'?'true':'false');tipSet();}
   function rest(){cancelAnimationFrame(raf);raf=0;if(num) num.textContent=String(REST);if(arc) arc.style.removeProperty('stroke-dashoffset');if(dot) dot.style.removeProperty('opacity');
     [arc,dot].forEach(function(e){if(e&&e.getAttribute('style')==='') e.removeAttribute('style');});}
   function tick(){raf=0;if(v.paused) return;var t=Math.max(0,v.currentTime||0),left=Math.max(0,REST-t);
@@ -1333,10 +1356,12 @@ if(v&&c7){(function(){
   /* 비쳐 보이던 7장을 눌러 넘어온 탭은 단추로 치지 않는다(덱이 먼저 그 카드로 옮김) */
   var tapCur=true,tapAt=0;
   btn.addEventListener('pointerdown',function(){tapCur=isCur(c7);tapAt=Date.now();},true);
+  tip.addEventListener('pointerdown',function(){tapCur=isCur(c7);tapAt=Date.now();},true);
+  tip.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-tapAt<1200&&!tapCur) return;if(!isCur(c7)) return;v.muted=false;if(v.paused) vplay();setBtn();});
   btn.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-tapAt<1200&&!tapCur) return;if(!isCur(c7)) return;
     if(v.paused){v.muted=false;vplay();}else{v.muted=!v.muted;}setBtn();});
   D.addEventListener('visibilitychange',function(){if(D.hidden){try{v.pause();}catch(x){}}else if(isCur(c7)&&!reduced()) vplay();});
-  V={on:function(){if(!reduced()){v.muted=true;vplay();}setBtn();},off:vstop,near:function(){if(v.preload!=='auto') v.preload='auto';},stop:vstop,state:function(){return {t:v.currentTime,paused:v.paused,muted:v.muted,num:num&&num.textContent};}};
+  V={on:function(){if(!reduced()){v.muted=true;vplay();if(WA){try{tip.animate([{transform:'translateY(8px) scale(.86)',opacity:0,offset:0}],{duration:520,delay:260,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'backwards'});}catch(x){}}}setBtn();},off:vstop,near:function(){if(v.preload!=='auto') v.preload='auto';},stop:vstop,state:function(){return {t:v.currentTime,paused:v.paused,muted:v.muted,num:num&&num.textContent};}};
   setBtn();
 })();}
 
