@@ -118,8 +118,8 @@ small{font-weight:700}
 .vd{flex:none;min-height:0;aspect-ratio:9/16;width:min(100%,calc((100vh - 9.2rem)*.5625));width:min(100%,calc((100dvh - 9.2rem)*.5625));margin:auto}.pl{padding-bottom:1.8rem}
 #q4 .lead{font-size:1.58rem}#q4 .ask{font-size:1.6rem}
 #admission .tb i{padding:1.6rem 1rem}#g1 .bars,#g2 .bars{gap:1rem}#q2 .qt{font-size:1.3rem}#q2 .op.big{font-size:1.6rem}#q2 .op.big li{padding-left:2.3rem}#q2 .paper{padding-inline:.9rem}.ft p{font-size:1.16rem}
-.ft p{font-size:1.1rem}.vd{width:min(100%,calc((100vh - 9.8rem)*.5625));width:min(100%,calc((100dvh - 9.8rem)*.5625))}#zh .in,#ja .in{padding-block:1.9rem;justify-content:flex-start}
-#zh h2,#ja h2{font-size:2.2rem}#q2 .qt{font-size:1.4rem}#q2 .op.big li{padding-block:.3rem}#q2 .op.big li::before{top:.55rem}#admission .gr li{padding:1.5rem 0}
+.ft p{font-size:1.1rem}.vd{width:min(100%,calc((100vh - 9.8rem)*.5625));width:min(100%,calc((100dvh - 9.8rem)*.5625))}#zh .in,#ja .in,#te1 .in,#te2 .in,#te3 .in{padding-block:1.9rem;justify-content:flex-start}
+#zh h2,#ja h2,#te1 h2,#te2 h2,#te3 h2{font-size:2.2rem}#q2 .qt{font-size:1.4rem}#q2 .op.big li{padding-block:.3rem}#q2 .op.big li::before{top:.55rem}#admission .gr li{padding:1.5rem 0}
 @media (min-width:480px){#q4 .lead{font-size:1.8rem}#q4 .ask{font-size:1.85rem}#q2 .op.big{font-size:1.85rem}#q2 .op.big li{padding-left:2.8rem}}
 .pl{padding-bottom:1.1rem;gap:.35rem}.pl svg{width:3.5rem;height:3.5rem;padding:.75rem}.pl span{font-size:.95rem}#admission .gr li{padding:1.6rem 0}
 /* 수행평가 */
@@ -314,10 +314,10 @@ i.go{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;backgroun
 #time .fe2{padding:.55rem 1rem;margin-top:.45rem}
 #time .mar{margin-top:.45rem;padding:.45rem 1rem}
 #time .tt,#hs .tt{margin-top:.5rem}
-#teng .tch{gap:.4rem}
-#teng .tch article{padding:.55rem .65rem;gap:.7rem}
-#teng .tch img{width:4.3rem;height:5.9rem}
-#teng .tch li{font-size:.88rem;line-height:1.3}
+
+
+
+
 #teng .q27{padding:.5rem 1rem;margin-bottom:.5rem}
 #teng .q27 strong{font-size:2rem}
 #time .days p,#hs .days p{display:block;padding:.55rem 0}
@@ -331,16 +331,16 @@ i.go{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;backgroun
 #time .eg dl div,#hs .eg dl div{padding:.36rem 0}
 #time .fe2{padding:.45rem 1rem;margin-bottom:auto}#time .in{justify-content:flex-start}#time .days{margin-top:auto}
 #time .mar .mtm{justify-content:space-between}#time .mar .mtm b{white-space:nowrap;font-size:1.2rem}
-#zh .tch.one img{width:11.5rem;height:15.8rem}
-#zh .tch.one li{font-size:1.02rem}
-#zh .tch.one h3{font-size:1.45rem}
+#zh .tch.one img,#te1 .tch.one img,#te2 .tch.one img,#te3 .tch.one img{width:11.5rem;height:15.8rem}
+#zh .tch.one li,#te1 .tch.one li,#te2 .tch.one li,#te3 .tch.one li{font-size:1.02rem}
+#zh .tch.one h3,#te1 .tch.one h3,#te2 .tch.one h3,#te3 .tch.one h3{font-size:1.45rem}
 #ja .tch{gap:.9rem}
 #ja .tch article{padding:1rem}
 #ja .tch img{width:6.6rem;height:9rem}
 #ja .tch li{font-size:1rem;line-height:1.4}
 #ja .tch h3{font-size:1.4rem}
 #time .mar .mtm{gap:.35rem}#time .mar .mtm b{font-size:1.05rem}#time .mar .mtm span{font-size:.8rem}
-#zh .tch.one img{width:9.6rem;height:13.2rem}
+#zh .tch.one img,#te1 .tch.one img,#te2 .tch.one img,#te3 .tch.one img{width:9.6rem;height:13.2rem}
 
 /* 쪽수 (12-16 사용자) */
 .pg{position:absolute;top:1rem;right:1.1rem;z-index:4;font-size:.78rem;font-weight:800;letter-spacing:.02em;color:#6B7280;background:rgba(255,255,255,.75);border-radius:1rem;padding:.12rem .55rem;pointer-events:none}
@@ -353,20 +353,20 @@ i.go{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;backgroun
 @media (prefers-reduced-motion:reduce){.slide.on [data-t]::after,.slide.on [data-t]{animation:none!important}}
 .pg{top:.45rem;right:auto;left:50%;transform:translateX(-50%)}
 #pe .ea,#pe .eb,#ps .da,#ps .ar,#ps .mt,#ps .hs{padding-bottom:2.3rem}
-#teng .tch{gap:.45rem}
-#teng .tch article{padding:.6rem .65rem;gap:.65rem}
-#teng .tch img{width:4.4rem;height:6rem}
-#teng .tch h3{font-size:1.15rem}
-#teng .tch ul{gap:.12rem;margin-top:.25rem}
-#teng .tch li{font-size:.84rem;line-height:1.32}
+
+
+
+
+
+
 /* 선생님 카드 채움 v2 */
-#teng .tch img{width:3.7rem;height:5.1rem}
-#teng .tch li{font-size:.8rem;line-height:1.27}
-#teng .tch h3{font-size:1.05rem}
-#teng .tch article{padding:.5rem .6rem}
-#zh .tch.one img{width:8.5rem;height:11.7rem}
-#zh .tch.one li{font-size:1.02rem;line-height:1.42}
-#zh .tch.one ul{gap:.35rem;margin-top:.6rem}
+
+
+
+
+#zh .tch.one img,#te1 .tch.one img,#te2 .tch.one img,#te3 .tch.one img{width:8.5rem;height:11.7rem}
+#zh .tch.one li,#te1 .tch.one li,#te2 .tch.one li,#te3 .tch.one li{font-size:1.02rem;line-height:1.42}
+#zh .tch.one ul,#te1 .tch.one ul,#te2 .tch.one ul,#te3 .tch.one ul{gap:.35rem;margin-top:.6rem}
 #ja .tch img{width:5.4rem;height:7.4rem}
 #ja .tch li{font-size:.86rem;line-height:1.33}
 #ja .tch article{padding:.7rem}
@@ -377,18 +377,18 @@ i.go{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;backgroun
 #pe .ea,#pe .eb{padding-bottom:1.5rem}
 #ps .da,#ps .ar,#ps .mt,#ps .hs{padding-bottom:1.9rem}
 /* 영어 선생님: 사진 작은 원 + 이력 폭 전부 */
-#teng .tch article{display:grid;grid-template-columns:3.3rem 1fr;column-gap:.65rem;row-gap:.35rem;align-items:center;padding:.65rem .8rem}
-#teng .tch article>div{display:contents}
-#teng .tch img{width:3.3rem;height:3.3rem;border-radius:50%;object-fit:cover;object-position:50% 12%;grid-column:1;grid-row:1}
-#teng .tch h3{grid-column:2;grid-row:1;font-size:1.2rem}
-#teng .tch ul{grid-column:1/-1;grid-row:2;margin-top:0;gap:.15rem}
-#teng .tch li{font-size:.88rem;line-height:1.36}
-#teng .tch{gap:.5rem}
+
+
+
+
+
+
+
 #pe .ea,#pe .eb{padding-bottom:1.1rem}
-#zh .tch.one img{width:9.4rem;height:12.9rem}
-#zh .tch.one li{font-size:1.12rem;line-height:1.45}
-#zh .tch.one ul{gap:.5rem;margin-top:.8rem}
-#zh .tch.one h3{font-size:1.6rem}
+#zh .tch.one img,#te1 .tch.one img,#te2 .tch.one img,#te3 .tch.one img{width:9.4rem;height:12.9rem}
+#zh .tch.one li,#te1 .tch.one li,#te2 .tch.one li,#te3 .tch.one li{font-size:1.12rem;line-height:1.45}
+#zh .tch.one ul,#te1 .tch.one ul,#te2 .tch.one ul,#te3 .tch.one ul{gap:.5rem;margin-top:.8rem}
+#zh .tch.one h3,#te1 .tch.one h3,#te2 .tch.one h3,#te3 .tch.one h3{font-size:1.6rem}#te1 .tch.one li{font-size:.98rem;line-height:1.4}#te1 .tch.one ul{gap:.3rem}
 #ja .tch{gap:.8rem}
 #ja .tch img{width:6.3rem;height:8.6rem}
 #ja .tch li{font-size:.98rem;line-height:1.38}
@@ -449,7 +449,9 @@ i.go{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;backgroun
 <section class="slide ling" id="how" aria-label="링구아에서는 이렇게 준비합니다"><div class="in"><header class="r"><p class="kick"><span>링구아 수업</span></p><h2>링구아에서는<br>이렇게 준비합니다</h2></header><div class="bk r"><img src="img/book.jpg" alt="6주 부산외고 내신유형반 교재 표지" width="249" height="351"><div><p>학교별 내신 교재</p><h3>6주 부산외고<br>내신유형반</h3></div></div>
 <ol class="hw"><li class="r"><i>1</i><div><h3>기출 시험지 분석 · 유형화</h3><p>구문과 낱말 수 조건까지 정리</p></div></li><li class="r"><i>2</i><div><h3>서술형 미니 모의고사 반복</h3><p>강조구문 · 분사구문 · 배열 영작</p></div></li><li class="r"><i>3</i><div><h3>두 과목을 한 과정에서</h3><p>공통영어와 심화영어회화를 함께 대비</p></div></li></ol></div></section>
 <section class="slide" id="hs" aria-label="링구아 고등수능반"><div class="in"><header class="r"><p class="kick"><span>고등수능반</span></p><h2>링구아<br>고등수능반</h2><p class="sub">주 2회 · 저녁 수업</p></header><div class="days r"><p><b>월 · 수</b>반<em>12/14(월) 개강</em></p><span>또는</span><p><b>화 · 목</b>반<em>12/15(화) 개강</em></p></div><ol class="tt"><li class="eg r"><h3>수업 시간<span>7:25 – 10:25</span></h3><dl><div><dt>기간</dt><dd>2026. 12 ~ 2027. 2</dd></div><div><dt>3월</dt><dd>재개강</dd></div></dl></li></ol><div class="hst"><article class="r"><div class="ph"><img src="img/t/kim-o.webp" alt="김세현 원장" width="480" height="480"></div><p class="rl">원장 직강</p><h3>김세현</h3><ul><li>전 최선 · 청담 · 미라클 <b>총괄원장</b></li><li>특목 · 자사고 <b>내신 직강</b></li><li>파고다 <b>최우수 강사상</b></li></ul></article><article class="r"><div class="ph"><img src="img/t/heo-o.webp" alt="허재혁(Daniel) 선생님" width="480" height="660"></div><p class="rl">수능 전문</p><h3>Daniel<small>허재혁</small></h3><ul><li>단심영어입시 <b>원장</b> 8년</li><li>강의 경력 <b>16년+</b></li><li>토익 <b>만점 990</b></li></ul></article></div></div></section>
-<section class="slide ling" id="teng" aria-label="부산외고 영어내신 담당 선생님"><div class="in"><header class="r"><p class="kick"><span>링구아 부산외고반</span></p><h2>부산외고 영어내신<br>담당 선생님</h2><p class="sub">2026 부산외고 합격 76명</p></header><div class="tch"><article class="r"><img src="img/t/lucia-p.jpg" alt="김채민 (Lucia) 선생님 사진" width="160" height="220"><div><h3>김채민 (Lucia)<small>영어 내신</small></h3><ul><li>서울 학군지(대치동) 5년, 부산 학군지(해운대구, 금정동래구, 남구) 8년</li><li>대치초, 휘문중 초중등생 100%, 2년이내 수능 1등급</li><li>예비 고1 100%<br>중3 11월~고1 2월(4개월), 30~82점 ⟶ 77~100점 (전원 18~47점 향상)</li><li>13년간 가르친 고등학생의 100%<br>공부 3~6개월 이내 1등급 이상 성적 향상</li><li>98%, 1년이내 1~2등급 달성</li><li class="q">“내신만점, 수능만점, 최하위권에서 전교 1등, 6주만에 58점 상승까지”</li></ul></div></article><article class="r"><img src="img/t/heo-p.webp" alt="허재혁(Daniel) 선생님 사진" width="480" height="660"><div><h3>허재혁 (Daniel)<small>영어 내신</small></h3><ul><li>중·고등 내신 · 수능 · 입시컨설팅 전문</li><li>단심영어입시전문학원 원장 (2018~2026)</li><li>국제어학당 본부장 (2012~2018)</li><li>입시설명회 다수 발표</li><li>강의 경력 16년 이상 · 토익 만점(990점)</li><li>6등급 학생 부산대 · 경북대 입학 경험 다수</li></ul></div></article><article class="r"><img src="img/t/han-p.jpg" alt="한훤 선생님 사진" width="160" height="220"><div><h3>한훤 (Grey)<small>영어 내신</small></h3><ul><li>중·고등 내신 · 수능 전문</li><li>해운대 소재 학원 전임 영어강사 (2022~2026)</li><li>금정고 · 내성고 · 동래고 등 7개 고교 내신 담당</li><li>2026 1학기 금정고 · 내성고 등 4개 고교 내신 적중</li><li>경북대학교 전자공학부 졸업</li></ul></div></article></div></div></section>
+<section class="slide ling" id="te1" aria-label="부산외고 영어내신 담당 선생님 · 김채민 (Lucia)"><div class="in"><header class="r"><p class="kick"><span>링구아 부산외고반</span></p><h2>부산외고 영어내신<br>담당 선생님</h2><p class="sub">2026 부산외고 합격 76명</p></header><div class="tch one"><article class="r"><img src="img/t/lucia-p.jpg" alt="김채민 (Lucia) 선생님 사진" width="480" height="660"><div><h3>김채민 (Lucia)<small>영어 내신</small></h3><ul><li>서울 학군지(대치동) 5년, 부산 학군지(해운대구, 금정동래구, 남구) 8년</li><li>대치초, 휘문중 초중등생 100%, 2년이내 수능 1등급</li><li>예비 고1 100%<br>중3 11월~고1 2월(4개월), 30~82점 ⟶ 77~100점 (전원 18~47점 향상)</li><li>13년간 가르친 고등학생의 100%<br>공부 3~6개월 이내 1등급 이상 성적 향상</li><li>98%, 1년이내 1~2등급 달성</li><li class="q">“내신만점, 수능만점, 최하위권에서 전교 1등, 6주만에 58점 상승까지”</li></ul></div></article></div></div></section>
+<section class="slide ling" id="te2" aria-label="부산외고 영어내신 담당 선생님 · 허재혁 (Daniel)"><div class="in"><header class="r"><p class="kick"><span>링구아 부산외고반</span></p><h2>부산외고 영어내신<br>담당 선생님</h2><p class="sub">2026 부산외고 합격 76명</p></header><div class="tch one"><article class="r"><img src="img/t/heo-p.webp" alt="허재혁(Daniel) 선생님 사진" width="480" height="660"><div><h3>허재혁 (Daniel)<small>영어 내신</small></h3><ul><li>중·고등 내신 · 수능 · 입시컨설팅 전문</li><li>단심영어입시전문학원 원장 (2018~2026)</li><li>국제어학당 본부장 (2012~2018)</li><li>입시설명회 다수 발표</li><li>강의 경력 16년 이상 · 토익 만점(990점)</li><li>6등급 학생 부산대 · 경북대 입학 경험 다수</li></ul></div></article></div></div></section>
+<section class="slide ling" id="te3" aria-label="부산외고 영어내신 담당 선생님 · 한훤 (Grey)"><div class="in"><header class="r"><p class="kick"><span>링구아 부산외고반</span></p><h2>부산외고 영어내신<br>담당 선생님</h2><p class="sub">2026 부산외고 합격 76명</p></header><div class="tch one"><article class="r"><img src="img/t/han-p.jpg" alt="한훤 선생님 사진" width="480" height="660"><div><h3>한훤 (Grey)<small>영어 내신</small></h3><ul><li>중·고등 내신 · 수능 전문</li><li>해운대 소재 학원 전임 영어강사 (2022~2026)</li><li>금정고 · 내성고 · 동래고 등 7개 고교 내신 담당</li><li>2026 1학기 금정고 · 내성고 등 4개 고교 내신 적중</li><li>경북대학교 전자공학부 졸업</li></ul></div></article></div></div></section>
 <section class="slide ling" id="zh" aria-label="중국어 선택특강 선생님"><div class="in"><header class="r"><p class="kick"><span>제2외국어</span></p><h2>중국어 선택특강<br>선생님</h2></header><div class="tch one"><article class="r"><img src="img/t/yoo-o.jpg" alt="유영건 선생님 사진" width="160" height="220"><div><h3>유영건<small>중국어</small></h3><ul><li>부산 삼육 초등학교 중국어부 파트장</li><li>부산 남성 초등학교 중국어 원어민 강사</li><li>차이홍 중국어 파트장</li><li>HSK 3,4,5급 레벨별 수업</li><li>중국어 말하기 대회 기획 운영 및 겨울/ 여름캠프 중국어 기획운영</li><li>상명대학교 대학원 석사 졸업</li><li>중국 장춘공업대학교 경영학과 졸업</li><li>한국어교원 자격증</li></ul></div></article></div></div></section>
 <section class="slide ling" id="ja" aria-label="일본어 선택특강 선생님"><div class="in"><header class="r"><p class="kick"><span>제2외국어</span></p><h2>일본어 선택특강<br>선생님</h2></header><div class="tch"><article class="r"><img src="img/t/moon-w.jpg" alt="문유진 선생님 사진" width="160" height="220"><div><h3>문유진<small>일본어</small></h3><ul><li>부산대학교 일어일문학과</li><li>일본 후쿠오카 일어 일문학과 교환학생</li><li>EJU 외국어어학원 일본어 회화</li><li>일본 유학 입시학원 일본어 자격증 대비 수업</li><li>JLPT 1급</li><li>어린이 일본어 지도사 최종 합격</li></ul></div></article><article class="r"><img src="img/t/cha-w.jpg" alt="차소민 선생님 사진" width="160" height="220"><div><h3>차소민<small>일본어</small></h3><ul><li>부산대학교 국제 전문대학원 석사졸업</li><li>중국 해양 대학교 졸업</li><li>파고다 아카데미 일본어 회화</li><li>부산 외국어 학원 일본어 회화</li><li>YBM 부산 광복 어학원 중급 일본어 문법 강의</li><li>일본 거주 4년 이상</li><li>JLPT 1급</li><li>TJSOL (일본어 전문 지도강사 자격) 최종 합격</li><li>어린이 일본어 지도사 최종 합격</li></ul></div></article></div></div></section>
 <section class="slide ling" id="lang" aria-label="선택특강 중국어 · 일본어"><div class="in"><header class="r"><p class="kick"><span>제2외국어</span></p><h2>선택특강<br>중국어 · 일본어</h2></header><div class="lgk r"><p><b class="zh">你好</b><span>중국어</span></p><p><b class="ja">こんにちは</b><span>일본어</span></p></div>
