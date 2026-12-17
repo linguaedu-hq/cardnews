@@ -475,15 +475,15 @@ i.go{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;backgroun
 #hitday .cat .onall{background:var(--gold);color:var(--ink)}
 
 /* 부산외고 시간표 — 반별 카드, 수강료 카드 안 (12-17 사용자) */
-@media (min-width:420px){#time .in{container-type:inline-size}#time h2{white-space:nowrap;font-size:min(2rem,calc(100cqi / 16.4));letter-spacing:-.05em}}
+@media (min-width:420px){#time .in{container-type:inline-size}#time h2{white-space:nowrap;font-size:calc(100cqi / 12.1);letter-spacing:-.05em;width:calc(100% / .88);transform:scaleX(.88);transform-origin:left}}
 .wk{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.2rem}
 .wk .col{display:grid;gap:.4rem;align-content:start;background:#fff;border:2px solid var(--wine);border-radius:1rem;padding:0 .45rem .45rem;overflow:hidden}
-.wk .dh{margin:0 -.45rem;background:var(--wine);color:#fff;padding:.5rem 0 .45rem;text-align:center;font-weight:700;font-size:1.05rem}
+.wk .dh{margin:0 -.45rem .25rem;background:var(--wine);color:#fff;padding:.45rem 0 .7rem;line-height:1.15;text-align:center;font-weight:700;font-size:1.05rem}
 .wk .dh b{font-size:1.55rem;font-weight:900;color:var(--gold);margin-right:.1rem}
 .wk .dh em{display:block;font-style:normal;font-size:.85rem;font-weight:800;color:#F6E7EC}
 .wk .cs,.wk .ce{border-radius:.7rem;padding:.5rem .65rem}
-.wk .cs{background:#FCE9B8}
-.wk .ce{background:#F3E6EA}
+.wk .cs{background:#FAF6EE}
+.wk .ce{background:#F6F1F3}
 .wk h3{margin:0;font-size:1rem;font-weight:900;color:var(--wine)}
 .wk h3 time{display:block;font-size:1.2rem;font-weight:800;color:#2B121A;white-space:nowrap}
 .wk .cs>span{display:block;font-size:.78rem;font-weight:700;color:#2B121A}
