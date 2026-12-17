@@ -408,12 +408,11 @@ i.go{display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;backgroun
 .hm .ms.ppt .mz img{object-position:left top}
 .hm .mz{all:unset;cursor:pointer;position:relative;display:block;height:100%;min-width:0;border-radius:.45rem;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s,filter .15s}
 .hm .mz::after{content:"";position:absolute;right:.3rem;bottom:.3rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath fill='%2313203A' d='M340-540h-40q-17 0-28.5-11.5T260-580q0-17 11.5-28.5T300-620h40v-40q0-17 11.5-28.5T380-700q17 0 28.5 11.5T420-660v40h40q17 0 28.5 11.5T500-580q0 17-11.5 28.5T460-540h-40v40q0 17-11.5 28.5T380-460q-17 0-28.5-11.5T340-500v-40Zm40 220q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z'/%3E%3C/svg%3E") center/72% no-repeat;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.slide.on .hm .mz{animation:tapBreath 2.4s ease-in-out calc(1s + var(--i,0)*.3s) infinite}
-.slide.on .hm .mz::after{animation:tapPing 1.6s ease-out calc(1s + var(--i,0)*.3s) infinite}
-.hm .mz:nth-child(2){--i:1}.hm .mz:nth-child(3){--i:2}.hm .mz:nth-child(4){--i:3}.hm .mz:nth-child(5){--i:4}
+@keyframes mzPoke{0%,55%,100%{scale:1}15%{scale:1.12}30%{scale:1.04}42%{scale:1.09}}
+@media (prefers-reduced-motion:no-preference){html:not(.mzseen) .hm.on .ms:first-of-type .mz:first-child{z-index:1;animation:mzPoke 1.8s ease-in-out .8s infinite}
+html:not(.mzseen) .hm.on .ms:first-of-type .mz:first-child::after{animation:tapPing 1.8s ease-out .8s infinite}}
 .hm .mz:active{transform:scale(.96);filter:brightness(.92)}
 @media (hover:hover){.hm .mz:hover{transform:translateY(-2px);filter:brightness(1.06)}}
-@media (prefers-reduced-motion:reduce){.slide.on .hm .mz,.slide.on .hm .mz::after{animation:none}}
 .hm .mz img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .hm .mz:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .hm .hw{gap:.55rem}
@@ -640,4 +639,4 @@ vp.querySelectorAll('[data-t]').forEach(function(e){e.tabIndex=0;e.setAttribute(
 dg.addEventListener('click',function(e){if(e.target===dg)return dg.close();var b=e.target.closest('button');if(!b)return;var n=+b.dataset.d;if(n)show(ti+n);else dg.close()});
 dg.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='ArrowRight')show(ti+1);if(e.key==='ArrowLeft')show(ti-1)});
 })();
-</script><dialog id="mzd" aria-label="수업자료 크게 보기"><img alt=""><p></p><button type="button" class="mzx" aria-label="닫기">닫기</button></dialog><script>(function(){var d=document.getElementById("mzd");if(!d)return;var im=d.querySelector("img"),cp=d.querySelector("p");document.addEventListener("click",function(e){var t=e.target.closest(".mz");if(t){im.src=t.dataset.src;im.alt=t.dataset.cap;cp.textContent=t.dataset.cap;d.showModal();return}if(e.target===d||e.target.closest(".mzx"))d.close()})})();</script></body></html>
+</script><dialog id="mzd" aria-label="수업자료 크게 보기"><img alt=""><p></p><button type="button" class="mzx" aria-label="닫기">닫기</button></dialog><script>(function(){var d=document.getElementById("mzd");if(!d)return;var im=d.querySelector("img"),cp=d.querySelector("p");document.addEventListener("click",function(e){var t=e.target.closest(".mz");if(t){document.documentElement.classList.add("mzseen");im.src=t.dataset.src;im.alt=t.dataset.cap;cp.textContent=t.dataset.cap;d.showModal();return}if(e.target===d||e.target.closest(".mzx"))d.close()})})();</script></body></html>
