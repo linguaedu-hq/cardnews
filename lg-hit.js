@@ -15,7 +15,13 @@
   var endpoint = /(^|\.)linguaedu\.co\.kr$/.test(location.hostname) ? "/api/hit" : SITE_ENDPOINT;
 
   // 덱 이름 = /cardnews/ 뒤 폴더 경로(index.html · 끝 빗금 뺌). 사이트 안 주소와 GitHub Pages 주소가 같은 이름을 낸다.
-  var id = decodeURIComponent(location.pathname).replace(/^\/+/, "").replace(/^cardnews\//, "").replace(/index\.html$/, "").replace(/\/+$/, "");
+  var raw;
+  try {
+    raw = decodeURIComponent(location.pathname);
+  } catch (e) {
+    raw = location.pathname; // 깨진 %글(주소를 손으로 고친 경우) — 그대로 두면 아래 검사에서 걸러진다
+  }
+  var id = raw.replace(/^\/+/, "").replace(/^cardnews\//, "").replace(/index\.html$/, "").replace(/\/+$/, "");
   if (!id || id.length > 80 || !/^[A-Za-z0-9][A-Za-z0-9._\/-]*$/.test(id)) return;
   var path = "/cardnews/" + id + "/";
 
