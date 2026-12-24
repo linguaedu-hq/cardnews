@@ -1158,7 +1158,15 @@ li.wa svg{width:16px;height:16px;color:var(--mk-gold)}
 .home-go:focus-visible{outline:3px solid #87001c;outline-offset:2px}
 @media (min-width:520px){#c0 .cover-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}#c0 .cover-foot .kv,#c0 .cover-foot .home-go{margin-top:0}}
 .snow{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none}
-@media print{.snow{display:none}}
+@media print{.snow,.scene{display:none}}
+/* 홈페이지 첫 화면과 같은 크리스마스 풍경(밤낮 · 그림 · 눈 결정 자리까지 홈페이지 xmas.css 와 같은 값) */
+.scene{--u:calc(max(100vw,181vh)*.00023);--fx:230px;position:fixed;inset:0;z-index:-1;pointer-events:none}
+.scene::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--u)*402);background-position:calc(50vw - var(--fx) - var(--u)*1390) 0,calc(50vw + var(--fx) - var(--u)*320) 0,50% 0;background-size:auto calc(var(--u)*440);background-repeat:no-repeat,no-repeat,repeat-x}
+.scene.night{background:#060b1d url(https://www.linguaedu.co.kr/xmas/night-w.webp) 50% 100%/cover no-repeat}
+.scene.day{background:#6fb1ea url(https://www.linguaedu.co.kr/xmas/day-w.webp) 50% 100%/cover no-repeat}
+.scene.night::after{background-image:url(https://www.linguaedu.co.kr/xmas/front-night-l.webp),url(https://www.linguaedu.co.kr/xmas/front-night-r.webp),url(https://www.linguaedu.co.kr/xmas/front-night-t.webp)}
+.scene.day::after{background-image:url(https://www.linguaedu.co.kr/xmas/front-day-l.webp),url(https://www.linguaedu.co.kr/xmas/front-day-r.webp),url(https://www.linguaedu.co.kr/xmas/front-day-t.webp)}
+@media (max-aspect-ratio:6/5){.scene{--u:calc(clamp(104px,31vw,170px)*.00185);--fx:calc(min(100vw - 28px,480px)/2 - min(8vw,40px))}.scene.night{background:#070c20 url(https://www.linguaedu.co.kr/xmas/night-m.webp) 50% 100%/max(100%,560px) auto no-repeat}.scene.day{background:#4a9ae2 url(https://www.linguaedu.co.kr/xmas/day-m.webp) 50% 100%/max(100%,560px) auto no-repeat}}
 @media (max-width:469px){#c0 .cover-row{margin-bottom:8px}#c0 .ad-sum{margin-top:12px;padding-block:8px}#c0 .ad-l{margin-top:7px;gap:5px}#c0 .ad-l li{padding:5px 4px 4px}#c0 .ad-l .ivp-mk{width:26px;height:26px;margin-bottom:1px}#c0 .ad-soon{margin-top:8px;font-size:12.5px;gap:0 8px}#c0 .cover-top{padding-bottom:10px}#c0 .cover-body{padding-top:11px;padding-bottom:16px}#c0 .kv{margin-top:11px}}
 </style>
 </head>
@@ -1920,6 +1928,21 @@ later();})();
     clearInterval(wait);card.classList.add('press');
     new ResizeObserver(function(){press.style.height=Math.ceil(sheet.getBoundingClientRect().height)+'px'}).observe(sheet);
   }
+})();
+</script>
+<script>/* 크리스마스 배경 — 홈페이지와 같은 시각(한국 07:30 · 17:30)에 낮과 밤이 바뀐다. 12월 31일까지 */
+(function(){
+  if(Date.now()>Date.parse('2026-12-31T23:59:59+09:00'))return;
+  var sc=document.createElement('div'),tint=document.querySelectorAll('meta[name="theme-color"]');
+  function sky(){
+    var m=Math.floor(Date.now()/60000+540)%1440,night=m<450||m>=1050,to=night?'scene night':'scene day';
+    if(sc.className===to)return;
+    sc.className=to;
+    for(var i=0;i<tint.length;i++)tint[i].content=night?'#070c20':'#4a9ae2';
+    document.documentElement.style.background=night?'#070c20':'#4a9ae2';
+  }
+  sc.setAttribute('aria-hidden','true');sky();document.body.insertBefore(sc,document.body.firstChild);
+  document.body.style.background='none';setInterval(sky,20000);
 })();
 </script>
 <script>/* 크리스마스 눈 — 카드 전체 위로 내린다. 12월 31일까지 · 움직임 줄이기를 켠 기기에서는 내리지 않는다 */
