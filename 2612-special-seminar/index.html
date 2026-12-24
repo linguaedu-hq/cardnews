@@ -1142,12 +1142,21 @@ li.wa svg{width:16px;height:16px;color:var(--mk-gold)}
 #c0 .ad-soon b{font-weight:900;color:var(--green)}
 #c0 .ad-soon span{white-space:nowrap}
 #c0 .cover-body{padding-top:14px}
-#c0 .ad-press{position:absolute;top:0;left:0;visibility:hidden;width:100%;height:calc(150cqw + 6px);border:0;pointer-events:none;background:#070d1f}
-@container (min-width:440px){#c0 .ad-press{height:calc(118cqw + 6px)}}
+#c0 .ad-press{position:absolute;top:0;left:0;visibility:hidden;width:100%;height:calc(138cqw + 44px);border:0;pointer-events:none;background:#070d1f}
+@container (min-width:440px){#c0 .ad-press{height:calc(106cqw + 50px)}}
 #c0.press .ad-press{position:static;visibility:visible;display:block}
 #c0.press .cover-top{padding-inline:0;padding-bottom:0}
 #c0.press .cover-row{padding-inline:14px}
-#c0.press .cover-top>:not(.cover-row):not(.ad-press){position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#c0.press .cover-top>:not(.cover-row):not(.ad-press):not(.ad-bow){position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#c0.press .cover-top>.ad-bow{display:block;position:relative;z-index:2;width:auto;height:0;overflow:visible;clip-path:none;pointer-events:none}
+#c0 .ad-bow{display:none}
+#c0 .ad-bow canvas{position:absolute;top:-15px;left:50%;width:min(64cqw,290px);height:auto;aspect-ratio:1120/440;transform:translateX(-50%)}
+#c0 .when .d{flex-wrap:nowrap;font-size:clamp(17px,5.2vw,28px);gap:8px}
+.home-go{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;margin-top:14px;padding:0 18px;border-radius:var(--r);background:#ffd45e;color:#3a0410;font-size:17px;font-weight:900;line-height:1.2;text-decoration:none;white-space:nowrap}
+.home-go svg{width:9px;height:14px;flex:none}
+.home-go:hover{background:#ffde80}
+.home-go:focus-visible{outline:3px solid #87001c;outline-offset:2px}
+@media (min-width:520px){#c0 .cover-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}#c0 .cover-foot .kv,#c0 .cover-foot .home-go{margin-top:0}}
 .snow{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none}
 @media print{.snow{display:none}}
 @media (max-width:469px){#c0 .cover-row{margin-bottom:8px}#c0 .ad-sum{margin-top:12px;padding-block:8px}#c0 .ad-l{margin-top:7px;gap:5px}#c0 .ad-l li{padding:5px 4px 4px}#c0 .ad-l .ivp-mk{width:26px;height:26px;margin-bottom:1px}#c0 .ad-soon{margin-top:8px;font-size:12.5px;gap:0 8px}#c0 .cover-top{padding-bottom:10px}#c0 .cover-body{padding-top:11px;padding-bottom:16px}#c0 .kv{margin-top:11px}}
@@ -1167,7 +1176,7 @@ li.wa svg{width:16px;height:16px;color:var(--mk-gold)}
   </div>
   <div class="cover-body">
     <p class="when" data-mk="float" data-mk-delay="-300"><span class="y">설명회 일시</span><span class="d"><span class="nw" data-mk-pulse>2026. 12. 26 (토)</span><span class="nw t">오전 11시</span></span></p>
-    <dl class="kv" data-mk="rise" data-mk-delay="-240"><dt><span class="chip">장소</span></dt><dd>링구아어학원 지하대강당</dd></dl>
+    <div class="cover-foot"><dl class="kv" data-mk="rise" data-mk-delay="-240"><dt><span class="chip">장소</span></dt><dd>링구아어학원 지하대강당</dd></dl><a class="home-go" href="https://www.linguaedu.co.kr/">홈페이지 바로가기<svg viewBox="0 0 9 14" fill="none" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </header>
 <header class="card slide cover" id="c1" role="group" aria-roledescription="slide" aria-label="2 / 28 표지">
@@ -1379,6 +1388,7 @@ li.wa svg{width:16px;height:16px;color:var(--mk-gold)}
   <p class="sub" data-mk="rise">진학할 학교의 고1 영어 내신을 학교별 반에서 미리 준비합니다</p>
   <div class="plan solo"><div class="tiers"><div class="tier jasa t1" data-mk="rise"><p class="k">특목고 내신대비 정규반 <span class="dchip">1 · 2월 개강</span></p><ul class="sch c4" data-mk-chips><li><img class="" src="marks/busan-fl.webp" width="34" height="34" alt="부산외고 교표" loading="lazy" decoding="async">부산외고</li><li><img class="" src="marks/busan-intl.webp" width="34" height="34" alt="부산국제고 교표" loading="lazy" decoding="async">부산국제고</li><li class="gen">자사고반</li><li><img class="" src="marks/chungun.webp" width="34" height="34" alt="청운고 교표" loading="lazy" decoding="async">청운고</li></ul><p class="nt"><b>자사고반</b> = 부일고 · 포철 · 김천 · 광양제철</p><p class="nt"><b>국제고 · 부산외고반</b> 월·수 / 화·목 중 택 1 · 주 2회</p><p class="nt"><b>청운고반 · 자사고반</b> 금 5:20~9:30 주 1회반</p></div><div class="tier jasa" data-mk="rise"><p class="k">합격생 대상 내신반 <span class="dchip">3월 개강</span></p><ul class="m3t" role="list"><li><span class="s"><img src="marks/busan-fl.webp" width="30" height="30" alt="" loading="lazy" decoding="async">부산외고</span><span class="w"><span class="l"><b>토</b>오전 10시 – 오후 1시 <i>또는</i></span><span class="l"><b>토</b>오후 2시 – 5시</span></span></li><li><span class="s"><img src="marks/busan-intl.webp" width="30" height="30" alt="" loading="lazy" decoding="async">부산국제고</span><span class="w"><span class="l"><b>금</b>오후 7:25 – 10:00 <i>또는</i></span><span class="l"><b>토</b>오후 2시 – 5시</span></span></li><li><span class="s"><img src="marks/buil.webp" width="30" height="30" alt="" loading="lazy" decoding="async">부일고</span><span class="w"><span class="l"><b>토</b>오전 10시 – 오후 1시 <i>또는</i></span><span class="l"><b>토</b>오후 2시 – 5시</span></span></li></ul></div></div></div>
   <div class="end-ev" data-mk="rise"><p class="end-t"><span class="nw">특목 자사고별</span> <span class="nw">고등내신 &amp; 수행평가</span> <span class="nw">대입 컨설팅 설명회</span></p><p class="when"><span class="y">일시</span><span class="d"><span class="nw" data-mk-pulse>2026. 12. 26 (토)</span><span class="nw t">오전 11시</span></span></p><dl class="kv"><dt><span class="chip">장소</span></dt><dd>링구아어학원 지하대강당</dd><dt><span class="chip">대상</span></dt><dd><span class="nw">예비 특목 · 자사고</span> <span class="nw">학부모 · 학생</span></dd></dl></div>
+  <a class="home-go" href="https://www.linguaedu.co.kr/">홈페이지 바로가기<svg viewBox="0 0 9 14" fill="none" aria-hidden="true"><path d="M1.5 1.5 7 7l-5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <p class="copyline">© 2026 Lingua Academy. All rights reserved.</p>
 </section>
 </div><span class="mk-sr">좌우로 넘겨 보는 카드 27장</span><div class="mk-cue mk-cue-float" aria-hidden="true"><span class="mk-cue-t">옆으로 넘겨 보세요</span><span class="mk-cue-g"><svg class="mk-cue-v" viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M1.2 1.2 5.6 6 1.2 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mk-cue-v" viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M1.2 1.2 5.6 6 1.2 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mk-cue-v" viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path d="M1.2 1.2 5.6 6 1.2 10.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
@@ -1876,10 +1886,37 @@ later();})();
   /* 홈페이지 첫 화면의 합격 전광판(C++ 엔진)을 그대로 끼운다. 다 뜬 뒤에 위 목록과 바꾼다(못 뜨면 목록 그대로). 손짓은 카드가 받는다(옆으로 넘기기) */
   var press=document.createElement('iframe'),tries=0,wait=setInterval(show,120);
   press.className='ad-press';press.title='2027학년도 특목 자사고 합격 현황';press.tabIndex=-1;press.setAttribute('aria-hidden','true');
-  press.src='/admissions-board';card.querySelector('.cover-top').appendChild(press);
+  press.src='/admissions-board';
+  var top=card.querySelector('.cover-top'),bow=document.createElement('div');
+  bow.className='ad-bow';bow.setAttribute('aria-hidden','true');if(Date.now()<Date.parse('2027-01-01T00:00:00+09:00')){top.appendChild(bow);flow(bow)}
+  top.appendChild(press);
+  /* 리본: 매듭에서 양쪽으로 풀려 나온 뒤, 물결이 꼬리 끝으로 미끄러진다(세로 한 줄씩 밀어 그린다) */
+  function flow(host){
+    var cv=document.createElement('canvas'),g=cv.getContext('2d'),im=new Image(),still=matchMedia('(prefers-reduced-motion: reduce)').matches,from=0;
+    if(!g)return;
+    cv.width=840;cv.height=330;host.appendChild(cv);im.onload=function(){requestAnimationFrame(step)};im.src='ribbon.webp';
+    function step(now){
+      if(!still)requestAnimationFrame(step);
+      if(!card.classList.contains('press')||(from&&!still&&!card.classList.contains('is-active')))return;
+      from=from||now;
+      var t=(now-from)/1000,open=still?1:1-Math.pow(1-Math.min(1,t/1.5),3),gust=1+.55*Math.pow(Math.max(0,Math.sin(t*.62-1)),6);
+      g.clearRect(0,0,840,330);
+      for(var x=0;x<840;x+=2){
+        var u=(x+1-420)/420,a=Math.abs(u);if(a>open)continue;
+        var side=u<0?0:1.1,k=still?0:Math.pow(a,1.5)*gust;
+        var y=k*(17*Math.sin(a*4.4-t*1.75+side)+7*Math.sin(a*8.1-t*2.35+side*2)),s=1+(still?0:.07*a*gust*Math.sin(a*5.2-t*1.5+side+1));
+        g.drawImage(im,x/840*im.width,0,2/840*im.width,im.height,x,20+y+255*(1-s)*.35,2.6,255*s);
+      }
+    }
+  }
   function show(){
-    var doc=press.contentDocument,sheet=doc&&doc.querySelector('.board-page .board[data-live]');
-    if(!sheet){if(++tries>250){clearInterval(wait);press.remove()}return}
+    var doc=press.contentDocument,sheet=doc&&doc.querySelector('.board-page .board');
+    if(sheet&&!sheet.style.minHeight){ /* 리본이 걸릴 자리를 비우고, 아래 일시 · 단추까지 한 화면에 들게 낮춘다 */
+      var wide=press.offsetWidth>=440;
+      sheet.parentNode.style.setProperty('--board-top',wide?'50px':'44px');
+      sheet.style.minHeight='calc(var(--board-top) + '+(wide?106:138)+'cqw)';
+    }
+    if(!sheet||!sheet.dataset.live){if(++tries>250){clearInterval(wait);press.remove()}return}
     clearInterval(wait);card.classList.add('press');
     new ResizeObserver(function(){press.style.height=Math.ceil(sheet.getBoundingClientRect().height)+'px'}).observe(sheet);
   }
