@@ -1928,24 +1928,31 @@ later();})();
   /* 전광판 키: 리본이 걸릴 자리를 비우고, 아래 일시 · 단추 · 「옆으로 넘겨 보세요」까지 한 화면에 들게 맞춘다. 숨은 글 목록은 키를 늘리지 않게 띄워 둔다 */
   function fit(sheet){
     var w=press.offsetWidth,wide=w>=440,row=card.querySelector('.cover-row'),text=sheet.querySelector('.board__text');
-    var head=12+row.getBoundingClientRect().bottom-card.getBoundingClientRect().top+parseFloat(getComputedStyle(row).marginBottom);
+    var head=(wide?18:12)+row.getBoundingClientRect().bottom-card.getBoundingClientRect().top+parseFloat(getComputedStyle(row).marginBottom);
     var room=innerHeight-64-head-card.querySelector('.cover-body').offsetHeight;
     sheet.parentNode.style.setProperty('--board-top',wide?'50px':'44px');
     if(text)text.style.cssText='position:absolute;inset:0 0 auto';
-    sheet.style.minHeight=Math.round(wide?w*1.06+50:Math.max(w*1.3+40,Math.min(w*1.38+44,room)))+'px';
+    sheet.style.minHeight=Math.round(wide?Math.max(w*.9+50,Math.min(w*1.06+50,room)):Math.max(w*1.3+40,Math.min(w*1.38+44,room)))+'px';
   }
 })();
 </script>
 <script>/* 크리스마스 배경 — 홈페이지와 같은 시각(한국 07:30 · 17:30)에 낮과 밤이 바뀐다. 12월 31일까지 */
 (function(){
   if(Date.now()>Date.parse('2026-12-31T23:59:59+09:00'))return;
-  var sc=document.createElement('div'),tint=document.querySelectorAll('meta[name="theme-color"]');
+  var sc=document.createElement('div'),tint=document.querySelectorAll('meta[name="theme-color"]'),lights=null,turn=0;
   function sky(){
     var m=Math.floor(Date.now()/60000+540)%1440,night=m<450||m>=1050,to=night?'scene night':'scene day';
     if(sc.className===to)return;
     sc.className=to;
     for(var i=0;i<tint.length;i++)tint[i].content=night?'#070c20':'#4a9ae2';
     document.documentElement.style.background=night?'#070c20':'#4a9ae2';
+    glow(night);
+  }
+  /* 밤 배경의 전구가 저마다 밝아졌다 어두워진다 — 홈페이지와 같은 C++ 엔진. 못 켜면 배경 그림 그대로 */
+  function glow(night){
+    var mine=++turn;if(lights){lights();lights=null}
+    if(!night||!/(^|\.)linguaedu\.co\.kr$/.test(location.hostname))return;
+    import('/xmas/lights-live.mjs').then(function(m){if(mine===turn)lights=m.mountLights([{element:sc},{element:sc,pseudo:'::after',z:1}])},function(){});
   }
   sc.setAttribute('aria-hidden','true');sky();document.body.insertBefore(sc,document.body.firstChild);
   document.body.style.background='none';setInterval(sky,20000);
