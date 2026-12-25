@@ -475,10 +475,10 @@ vp.addEventListener('scroll', () => {
   if (!PW) return; const f = (vp.scrollLeft - left(0)) / PW, k = clamp(Math.round(f), 0, N - 1);
   aim(.24 * Math.sin((f - Math.round(f)) * 6.2832), ty); if (Math.abs(f) > .06) touched(); if (k !== last) { last = k; mark(k); }
 }, { passive: true });
-['wheel', 'touchstart'].forEach(n => vp.addEventListener(n, halt, { passive: true }));
+vp.addEventListener('touchstart', halt, { passive: true });
 vp.addEventListener('wheel', e => {
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.ctrlKey || Math.abs(e.deltaY) < 8) return;
-  const t = now(); if (t < lock) return; lock = t + 520; go(near() + (e.deltaY > 0 ? 1 : -1));
+  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return halt(); if (e.ctrlKey || Math.abs(e.deltaY) < 8) return;
+  const t = now(); if (t < lock) { lock = Math.max(lock, t + 150); return; } lock = t + 620; go(near() + (e.deltaY > 0 ? 1 : -1));
 }, { passive: true });
 vp.addEventListener('pointerdown', e => { skip = false; if (e.pointerType !== 'mouse' || e.button) return; halt(); drag = { x: e.clientX, s: vp.scrollLeft, k: near(), id: e.pointerId, on: false }; });
 vp.addEventListener('pointermove', e => {
