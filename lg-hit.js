@@ -11,6 +11,14 @@
   if (window.__lgHit || location.protocol === "file:") return;
   window.__lgHit = 1;
 
+  // 깃허브 주소로 들어온 사람은 홈페이지의 같은 덱으로 보낸다(대표 12-25 「깃허브 주소로 되어있는거 전부 홈페이지로 옮겨」) — 열람은 그쪽에서 한 번만 센다.
+  // 카드뉴스 첫 화면은 링구아 뉴스로. 다른 화면에 끼워져 열린 덱은 그대로 둔다.
+  if (location.hostname === "linguaedu-hq.github.io" && window.top === window) {
+    var page = location.pathname.replace(/^\/cardnews\/*/, "").replace(/(^|\/)$/, "$1index.html");
+    location.replace("https://www.linguaedu.co.kr" + (page === "index.html" ? "/lingua-news" : "/cardnews/" + page + location.search + location.hash));
+    return;
+  }
+
   var SITE_ENDPOINT = "https://www.linguaedu.co.kr/api/hit";
   var endpoint = /(^|\.)linguaedu\.co\.kr$/.test(location.hostname) ? "/api/hit" : SITE_ENDPOINT;
 
