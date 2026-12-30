@@ -1,6 +1,8 @@
 # 카드뉴스 목록(manifest) — main 에 푸시될 때마다 그룹웨어 「카드뉴스 모음」이 읽는 index.json · 썸네일을 새로 만든다.
 # 결과는 main 이 아닌 `manifest` 갈래에 한 커밋으로 덮어 올린다(main 에 커밋하지 않으므로 다른 PC 의 푸시와 부딪히지 않음).
 # 카드뉴스 파일은 읽기만 한다. 손으로 다시 돌리려면 Actions › 카드뉴스 목록 › Run workflow.
+# 12-28 최유경 「어디에서든지 카드뉴스가 만들어지면 자동으로」: 푸시 말고도 한 시간마다 한 번 더 확인한다(푸시 이벤트가 빠지는 경우 —
+# 다른 Action · 봇이 GITHUB_TOKEN 으로 올린 커밋은 푸시 이벤트를 내지 않음). 목록이 그대로면 아무것도 올리지 않는다.
 name: 카드뉴스 목록
 
 on:
@@ -8,12 +10,14 @@ on:
     branches: [main]
   pull_request: # PR 에서는 만들어 보기만(올리지 않음)
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *" # 한 시간마다(그룹웨어는 5분마다 읽으므로 빠진 푸시도 늦어도 1시간 남짓 안에 반영)
 
 permissions:
   contents: write
 
 concurrency:
-  group: cardnews-index-${{ github.event_name == 'push' && 'main' || github.ref }}
+  group: cardnews-index-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -50,6 +54,12 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
+          # 목록(만든 시각 · 커밋 빼고)이 지난번과 같으면 올리지 않음 — 한 시간 확인이 manifest 를 괜히 덮지 않게
+          if git show refs/remotes/origin/manifest:index.json > "$RUNNER_TEMP/old.json" 2>/dev/null \
+            && node -e 'const f=(p)=>{const d=JSON.parse(require("fs").readFileSync(p,"utf8"));delete d.generatedAt;delete d.commit;return JSON.stringify(d)};process.exit(f(process.argv[1])===f(process.argv[2])?0:1)' "$RUNNER_TEMP/old.json" "$RUNNER_TEMP/out/index.json" \
+            && [ "$(git ls-tree --name-only refs/remotes/origin/manifest thumbs/ | sort)" = "$(cd "$RUNNER_TEMP/out" && ls thumbs | sed 's|^|thumbs/|' | sort)" ]; then
+            echo "목록 그대로 — 올리지 않음"; exit 0
+          fi
           cd "$RUNNER_TEMP/out"
           git init -q -b manifest
           git config user.name "github-actions[bot]"
