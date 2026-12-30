@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cardnews-index-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  group: cardnews-index-${{ github.ref }} # main 의 푸시 · 예약 · 손 실행만 한 묶음. PR 과 다른 갈래의 손 실행은 저마다라 main 것을 끊지 않음
   cancel-in-progress: true
 
 jobs:
