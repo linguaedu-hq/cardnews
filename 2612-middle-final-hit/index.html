@@ -170,5 +170,5 @@ const sch = ([k, n, g]) => show(n, "링구아 중등부 2학기 기말고사", .
 const pair = x => { const l = E("dl", "two2"); l.append(E("dt", "", "시험"), E("dd", "", x.a), E("dt", "", "링구아"), E("dd", "", x.b)); show(x.k, x.h + " 2학기 기말고사", E("p", "", x.p), l, fig(x.im, "링구아 자료의 문항", x.b)); };
 document.addEventListener("click", e => { const b = e.target.closest("[data-m],[data-s],[data-x]"); if (!b || D.open) return; const d = b.dataset; d.m ? mat(M[d.m]) : d.s ? sch(S[d.s]) : pair(X[d.x]); });
 D.querySelector(".dh button").onclick = () => D.close(); D.addEventListener("click", e => { if (e.target === D) D.close(); });
-D.addEventListener("close", () => { B.replaceChildren(); if (history.state && history.state.pop) history.back(); }); addEventListener("popstate", () => { if (D.open) D.close(); });
+let own = -1e4; D.addEventListener("close", () => { B.replaceChildren(); if (history.state && history.state.pop) { own = performance.now(); history.back(); } }); addEventListener("popstate", () => { if (performance.now() - own < 500) return; if (D.open) D.close(); });
 })();</script></body></html>
