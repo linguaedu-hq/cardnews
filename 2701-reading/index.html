@@ -185,13 +185,16 @@ i{font-style:normal}b,h1,h2{font-weight:inherit}
 @media (prefers-reduced-motion:reduce){.page *{animation:none!important;transition:none!important}}
 
 /* 덧댄 것: 소리 단추 · 세워 달라는 말 */
-@font-face{font-family:B2;font-weight:400;src:url(font/B2.woff2?v=f53db6bd) format('woff2')}@font-face{font-family:P2;font-weight:600;src:url(font/P2.woff2?v=05489fa5) format('woff2')}
+@font-face{font-family:B2;font-weight:400;src:url(font/B2.woff2?v=f53db6bd) format('woff2')}@font-face{font-family:P2;font-weight:600;src:url(font/P2.woff2?v=9902f597) format('woff2')}
 .ear{position:absolute;z-index:6;right:calc(8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));height:34px;min-width:34px;padding:0;display:flex;align-items:center;border-radius:17px;background:rgba(14,12,58,.42);color:#fff;font:600 14px/1 P2,P,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .ear::before{content:"";position:absolute;inset:-6px -8px}
 .ear span{display:none;padding-left:13px}.ear.ask span{display:block}.ear.ask{background:#FFE14D;color:#1B1A4E;animation:breathe 1.6s ease-in-out infinite}
 .ear i{width:34px;height:34px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M8 14h4l6-5v16l-6-5H8z'/%3E%3Cpath d='M21.5 14l6 6m0-6l-6 6' stroke='%23000' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/34px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M8 14h4l6-5v16l-6-5H8z'/%3E%3Cpath d='M21.5 14l6 6m0-6l-6 6' stroke='%23000' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/34px no-repeat}
 .ear.on i,.ear.ask i{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M8 14h4l6-5v16l-6-5H8z'/%3E%3Cpath d='M21 13.4a5 5 0 0 1 0 7.2M24 10.4a9.4 9.4 0 0 1 0 13.2' stroke='%23000' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M8 14h4l6-5v16l-6-5H8z'/%3E%3Cpath d='M21 13.4a5 5 0 0 1 0 7.2M24 10.4a9.4 9.4 0 0 1 0 13.2' stroke='%23000' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")}
 .ear.left{right:auto;left:calc(8px + env(safe-area-inset-left))}.ear.side{right:calc(58px + env(safe-area-inset-right))}.flat .ear.side{right:calc(8px + env(safe-area-inset-right))}
+.shelf .open{padding-left:24px;padding-right:24px}.shelf button.open{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.read{font-family:P2,P,sans-serif;text-align:center}.wide .foot{display:none!important}.shelf .turn{font-size:18px}.shelf .phone{width:16px;height:27px;border-width:2px}
+.flat .shelf a.open{display:block;font-size:calc(15px * var(--px));padding:calc(8px * var(--px)) calc(17px * var(--px)) calc(9px * var(--px))}
 .stand{display:none;position:absolute;z-index:5;inset:0;align-items:center;justify-content:center;gap:30px;background:#2A2BD8;color:#fff;font:400 27px/1.2 B2,B,sans-serif;letter-spacing:-.02em;pointer-events:none}
 .flat.upright .stand{display:flex}
 .stand i{width:44px;height:78px;border:4px solid #FFE14D;border-radius:9px;position:relative;animation:stand 2.4s ease-in-out infinite}
@@ -201,6 +204,6 @@ i{font-style:normal}b,h1,h2{font-weight:inherit}
 </head>
 <body>
 <main id="app"><canvas id="stage" aria-hidden="true"></canvas></main>
-<script src="deck.js?v=6872d53e"></script>
+<script src="deck.js?v=4b1b8d0c"></script>
 </body>
 </html>

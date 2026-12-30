@@ -589,7 +589,7 @@ CARDS.free = pg => {
 function makeGlide({ draw: paint, stop, leave, perBook }) {
   const CLOSE = 10, TAP = 7;                                  /* 설 때의 빠르기(1/초) · 이보다 적게 움직이면 누른 것(px) */
   const soft = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-  let p = 0, v = 0, goal = 0, far = 6, held = false, rest = true;   /* v 초마다 몇 권 · far 멀리 있을 때의 빠르기 */
+  let p = 0, v = 0, goal = 0, far = 6, held = false, rest = true, flung = false;   /* v 초마다 몇 권 · far 멀리 있을 때의 빠르기 */
 
   function step(dt) {
     if (rest) return;
@@ -610,7 +610,7 @@ function makeGlide({ draw: paint, stop, leave, perBook }) {
     const glide = .16 + .34 * soft(500, 2200, Math.abs(s));
     let to = Math.round(p + v * glide);
     if (to === from && Math.abs(s) > 250) to += Math.sign(v);
-    const d = to - p;
+    const d = to - p; flung = Math.abs(d) > 1.2;
     send(to, Math.abs(v) > 1 && d * v > 0 ? clamp(v / d, 2.6, CLOSE) : 8);
   }
 
@@ -619,7 +619,7 @@ function makeGlide({ draw: paint, stop, leave, perBook }) {
     area.addEventListener('pointerdown', e => {
       if (e.button || !e.isPrimary) return;
       id = e.pointerId; x0 = x = e.clientX; t = e.timeStamp; s = 0; moved = block = false; from = Math.round(p);
-      caught = held || Math.abs(p - goal) > .06 || Math.abs(v) > .6;   /* 미끄러지는 것을 눌러 세움 */
+      caught = held || flung && (Math.abs(p - goal) > .06 || Math.abs(v) > .6);   /* 미끄러지는 것을 눌러 세움 */
       if (caught) { held = true; v = 0; }
     });
     const push = e => {
@@ -672,7 +672,7 @@ function makeGlide({ draw: paint, stop, leave, perBook }) {
   }
   return {
     grab, step,
-    to: i => send(i, 6),
+    to: i => { flung = false; send(i, 6); },
     set(i) { p = goal = i; v = 0; held = false; rest = true; paint(p); },
     get goal() { return Math.round(goal); },
     get resting() { return rest; }
@@ -700,8 +700,8 @@ CARDS.shelf = pg => {
   pg.place(el('div', { cls: 'name', role: 'status' }, ko, en, soon), H => isFlat() ? { x: pillar().XL, w: pillar().XR - pillar().XL, y: H * .735 } : { x: 0, w: 375, y: .752 * H });
   const openBtn = pg.text('button', 'open', { cls: 'open', on: () => { touch(); setOpen(true); } });
   const turn = el('div', { cls: 'turn', hidden: true }, el('i', { cls: 'phone', 'aria-hidden': 'true' }), pg.text('span', 'turn'));
-  pg.place(openBtn, H => ({ cx: 187.5, y: .846 * H }));
-  pg.place(turn, H => ({ x: 0, w: 375, y: .852 * H }));
+  pg.place(openBtn, H => ({ r: 177, y: .846 * H }));
+  pg.place(turn, H => ({ x: 0, w: 375, y: .922 * H }));
   pg.place(el('p', { cls: 'foot mid' }, pg.text('span', 'foot'), ' ', pg.text('a', 'tel', { href: `tel:${c.tel}`, draggable: 'false' })), H => ({ x: 0, w: 375, y: .925 * H }));
   pg.place(el('button', { cls: 'round back', 'aria-label': '앞 장', on: () => turnPage(-1) }), () => ({ x: pillar().XL + 6, y: 6 }));
   const close = pg.place(el('button', { cls: 'round close', 'aria-label': '닫기', hidden: true, on: () => { touch(); setOpen(false); } }), () => ({ x: pillar().XR - 50, y: 6 }));
@@ -716,7 +716,7 @@ CARDS.shelf = pg => {
   band.addEventListener('click', e => { if (box) tapAt((e.clientX - pillar().colX) / pillar().u); });
 
   let named = -1;
-  function name(i) { if (named === i) return; named = i; ko.textContent = LIST[i].ko; en.textContent = LIST[i].en; soon.textContent = LIST[i].soon || ''; }
+  function name(i) { if (named === i) return; named = i; ko.textContent = LIST[i].ko; en.textContent = LIST[i].en; soon.textContent = LIST[i].soon || ''; pointTo(LIST[i]); }
   function touch() { quietUntil = pg.t + REST; pg.touched = true; }
   function hide(sec) { sharp.hidden = true; sharpFrom = pg.t + sec; }
   function setOpen(on, parade = on) {
@@ -730,7 +730,7 @@ CARDS.shelf = pg => {
   function tapAt(x) {
     const o = open * open * (3 - 2 * open), gap = box.w * (.125 + .045 * o), near = box.w * .40;
     const bookX = d => { const q = 1.7 * d; return 187.5 + near * q / Math.sqrt(Math.sqrt(1 + q ** 4)) + gap * d; };
-    if (Math.abs(x - 187.5) < box.w * .5) { S.event('tap'); hide(SPIN); return; }
+    if (Math.abs(x - 187.5) < box.w * .5) { S.event('tap'); hide(SPIN); openBook(aimed); return; }
     let best = 0;
     for (let d = -20; d <= 20; d++) if (Math.abs(bookX(d) - x) < Math.abs(bookX(best) - x)) best = d;
     if (best) glide.to(glide.goal + best);
@@ -1096,6 +1096,22 @@ let was = -1, aim = target, count = 0;
 })();
 const early = () => { getTone('fx'); getTone('bright'); };
 if (document.readyState === 'complete') setTimeout(early, 600); else addEventListener('load', () => setTimeout(early, 600));
+
+/* ---------- 덧댄 것 3 · 마지막 쪽: 가운데 책이나 단추를 누르면 링구 VOCA 읽기의 그 책으로 바로 들어간다. 아직 없는 책이면 책장으로 ---------- */
+var readBtn, aimed;                                            /* 장을 만드는 동안에도 불리므로 var */
+function pointTo(b) {
+  aimed = b;
+  if (!readBtn) return;
+  const READ = 'https://e.voca.linguaedu.online/read/';
+  readBtn.href = b.soon ? `${READ}shelf.html` : `${READ}book.html?id=${b.key}&len=1`;
+  readBtn.textContent = b.soon ? '다른 책 보기' : '바로 읽기';
+  readBtn.setAttribute('aria-label', b.soon ? '링구 VOCA 책장 열기' : `${b.ko} 읽으러 가기`);
+}
+function openBook(b) { pointTo(b); readBtn.click(); }
+readBtn = el('a', { cls: 'open read', target: '_top', draggable: 'false' });
+pointTo(aimed || LIST[0]);
+pages[LAST].place(readBtn, H => isFlat() ? { r: 375 - pillar().XR + 12 / pillar().u, b: H - 12 / pillar().u } : pages[LAST].isOpen() ? { cx: 187.5, y: .846 * H } : { x: 208, y: .846 * H });
+relayout(pages[LAST]);
 
 window.__deck = { sound: { alive, heard: heardLog, tones, beds, plan: () => plan, ctx: () => ac, bus: () => bus }, go: n => go(n - 1), page: () => p + 1, stage: S, played, card: i => pages[i - 1], view: pillar };
 
